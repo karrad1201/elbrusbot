@@ -1,0 +1,12 @@
+FROM mariadb:10.11
+
+# Создание директорий с правильными правами
+RUN mkdir -p /var/run/mysqld && \
+    chown -R mysql:mysql /var/run/mysqld && \
+    chmod 700 /var/run/mysqld
+
+# Экспорт портов
+EXPOSE 3306
+
+# Запуск MariaDB
+CMD ["mysqld"] 

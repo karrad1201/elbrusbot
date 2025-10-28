@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: elbrus_vpn_server
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    ports:
+      - "8841:8841"
+    environment:
+      - TZ=Europe/Moscow
+      - USE_WEBHOOK=false
+      - WEBHOOK_HOST=
+      - WEBHOOK_PATH=
+      - API_BASE_URL=https://api.elbrusvpn.pro
+      - SUPPORT_BOT_TOKEN=8193681728:AAEO3fEScoLZtiQb_K_rpMXhJoW31JrWtF0
+      - ADMIN_BOT_TOKEN=7836424143:AAEDsJR4BBq9zFNZog9I9TjfaV654YCtANo
+      - MYSQL_HOST=host.docker.internal
+      - MYSQL_PORT=3306
+      - MYSQL_USER=elbrus
+      - MYSQL_PASSWORD=elbrus
+      - MYSQL_DATABASE=elbrus_vpn
+    volumes:
+      - app_logs:/app/logs
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
+
+volumes:
+  app_logs: 
